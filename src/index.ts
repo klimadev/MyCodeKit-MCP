@@ -67,8 +67,7 @@ class CodebaseSymbolsServer {
                 {
                     name: 'read_codebase',
                     description:
-                        'Reads the full content of all code files in a directory respecting .gitignore rules and returns with line numbers for reference. ' +
-                        'The line numbers are for reference only and should be ignored during code processing. ' +
+                        'Reads the full content of all code files in a directory respecting .gitignore rules and returns in a structured format. ' +
                         'WARNING: This tool can generate very large responses, use on smaller directories or specific subdirectories.',
                     inputSchema: {
                         type: 'object',

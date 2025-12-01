@@ -8,14 +8,13 @@ import { FileInfo } from '../utils/fileScanner.js';
 export class FullCodeGenerator {
 
     /**
-     * Generate complete markdown document with full file contents and line numbers
+     * Generate complete markdown document with full file contents
      */
     async generate(files: FileInfo[], basePath: string): Promise<string> {
         const sections: string[] = [];
 
-        // Header with system instructions
+        // Header
         sections.push('# Full Codebase Content\n');
-        sections.push('**SYSTEM INSTRUCTION:** The line numbers in this document are for reference only and should be ignored during code processing.\n');
         sections.push(`**Base Path:** \`${basePath}\`\n`);
         sections.push(`**Total Files:** ${files.length}\n`);
         sections.push('---\n');
@@ -30,36 +29,26 @@ export class FullCodeGenerator {
 
     private async generateFileSection(file: FileInfo): Promise<string> {
         const sections: string[] = [];
-        const fileName = path.basename(file.relativePath);
-        const ext = path.extname(fileName);
-        const language = this.getLanguageForExtension(ext);
+        const separator = '================================================';
 
-        sections.push(`## 📄 \`${fileName}\``);
-        sections.push(`**Path:** \`${file.relativePath}\``);
-        sections.push(`**Extension:** \`${ext}\`\n`);
+        sections.push(separator);
+        sections.push(`File: ${file.relativePath}`);
+        sections.push(separator);
 
         try {
             // Read file content
             const content = await fs.readFile(file.absolutePath, 'utf-8');
             
-            // Split content into lines and add line numbers
-            const lines = content.split('\n');
-            const numberedLines: string[] = [];
-
-            for (let i = 0; i < lines.length; i++) {
-                // Add line number (1-based) and the line content
-                numberedLines.push(`${i + 1}:${lines[i]}`);
-            }
-
-            // Join numbered lines back together
-            const numberedContent = numberedLines.join('\n');
-
             // Add as a code block with appropriate language
+            const ext = path.extname(file.relativePath);
+            const language = this.getLanguageForExtension(ext);
             sections.push('```' + language);
-            sections.push(numberedContent);
+            sections.push(content);
             sections.push('```\n');
         } catch (error) {
-            sections.push('*Failed to read file content*\n');
+            sections.push('```text');
+            sections.push('*Failed to read file content*');
+            sections.push('```\n');
         }
 
         return sections.join('\n');
