@@ -1,0 +1,10 @@
+{
+    "mcpServers": {
+        "codebase-symbols": {
+            "command": "node",
+            "args": [
+                "C:\\Users\\darci\\desenvolvimento\\MyCode MCP\\dist\\index.js"
+            ]
+        }
+    }
+}
